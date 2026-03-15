@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T.H toiture — Couvreur 59400 Cambrai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1a3c5e;--accent:#e8a020;--bg:#f8f5f0;--dark2:#0f2336;--white:#ffffff;--text:#333;--border:#e0dbd4;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:74px;background:#1a3c5ef7;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.08);transition:box-shadow .3s;}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,0.3);}
+.nav-logo{font-family:'Merriweather',serif;font-size:1.25em;font-weight:900;color:#fff;letter-spacing:.5px;}
+.nav-logo span{color:#e8a020;}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-tel{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:.92em;font-weight:500;}
+.nav-tel .icon{width:34px;height:34px;background:#e8a020;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.nav-cta{background:#e8a020;color:#fff;padding:10px 22px;border-radius:50px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .2s;}
+.nav-cta:hover{opacity:.9;transform:translateY(-1px);}
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding:74px 5% 0;}
+.hero-bg{position:absolute;inset:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.22;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.2) 100%);}
+.hero-content{position:relative;z-index:2;max-width:680px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.78em;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:50px;margin-bottom:24px;}
+.hero h1{font-family:'Merriweather',serif;font-size:clamp(2em,4.5vw,3.6em);font-weight:900;color:#fff;line-height:1.12;margin-bottom:20px;}
+.hero h1 em{font-style:normal;color:#e8a020;}
+.hero-sub{color:rgba(255,255,255,.8);font-size:1.1em;line-height:1.7;margin-bottom:36px;max-width:520px;font-weight:300;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:56px;}
+.btn-primary{background:#e8a020;color:#fff;padding:16px 34px;border-radius:50px;font-weight:600;font-size:1em;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .25s;box-shadow:0 6px 24px rgba(0,0,0,.3);}
+.btn-primary:hover{opacity:.9;transform:translateY(-2px);}
+.btn-ghost{color:#fff;font-weight:500;font-size:1em;text-decoration:none;display:inline-flex;align-items:center;gap:10px;opacity:.85;transition:opacity .2s;}
+.btn-ghost:hover{opacity:1;}
+.btn-ghost .play{width:46px;height:46px;border:2px solid rgba(255,255,255,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.hero-stats{display:flex;gap:40px;padding-top:36px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap;}
+.stat .num{font-family:'Merriweather',serif;font-size:2.2em;font-weight:900;color:#fff;line-height:1;}
+.stat .num span{color:#e8a020;}
+.stat .label{font-size:.8em;color:rgba(255,255,255,.55);margin-top:4px;font-weight:400;}
+.trust-bar{background:#e8a020;padding:16px 5%;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:8px;color:#fff;font-size:.9em;font-weight:600;}
+.about{padding:100px 5%;background:var(--white);}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img-wrap img{width:100%;height:500px;object-fit:cover;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.15);}
+.about-badge-float{position:absolute;bottom:-20px;right:-20px;background:#e8a020;color:#fff;border-radius:16px;padding:20px 24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);}
+.about-badge-float .big{font-family:'Merriweather',serif;font-size:2em;font-weight:900;line-height:1;}
+.about-badge-float .small{font-size:.78em;font-weight:500;margin-top:4px;}
+.section-tag{display:inline-block;font-size:.75em;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e8a020;margin-bottom:14px;}
+.about-text h2{font-family:'Merriweather',serif;font-size:clamp(1.8em,3vw,2.6em);font-weight:900;color:#1a3c5e;line-height:1.2;margin-bottom:20px;}
+.about-text p{font-size:1em;color:#666;line-height:1.8;margin-bottom:16px;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;}
+.feat-item{display:flex;align-items:center;gap:10px;font-size:.9em;font-weight:500;color:#1a3c5e;}
+.feat-item::before{content:'✓';width:24px;height:24px;background:#e8a020;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.services{padding:100px 5%;background:#f8f5f0;}
+.section-title{text-align:center;margin-bottom:56px;}
+.section-title h2{font-family:'Merriweather',serif;font-size:clamp(1.9em,3.5vw,2.8em);font-weight:900;color:#1a3c5e;line-height:1.2;}
+.section-title p{margin-top:14px;font-size:1em;color:#888;max-width:540px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.title-line{width:50px;height:3px;background:#e8a020;border-radius:2px;margin:16px auto 0;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:1200px;margin:0 auto;}
+.service-card{background:var(--white);border:1.5px solid var(--border);border-radius:18px;padding:36px 24px 32px;text-align:center;position:relative;overflow:hidden;transition:all .3s;cursor:default;}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:#e8a020;transform:scaleX(0);transition:transform .3s;}
+.service-card:hover{border-color:transparent;box-shadow:0 12px 40px rgba(0,0,0,.1);transform:translateY(-6px);}
+.service-card:hover::after{transform:scaleX(1);}
+.s-icon{width:66px;height:66px;background:linear-gradient(135deg,rgba(0,0,0,.06),rgba(0,0,0,.03));border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.9em;margin:0 auto 20px;}
+.service-card h3{font-family:'Merriweather',serif;font-size:1.06em;font-weight:700;color:#1a3c5e;margin-bottom:10px;}
+.service-card p{font-size:.86em;color:#888;line-height:1.6;}
+.video-section{padding:100px 5%;background:#1a3c5e;position:relative;overflow:hidden;}
+.video-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.video-text .section-tag{color:#e8a020;}
+.video-text h2{font-family:'Merriweather',serif;font-size:clamp(1.8em,3vw,2.5em);font-weight:900;color:#fff;line-height:1.2;margin-bottom:20px;}
+.video-text p{color:rgba(255,255,255,.7);font-size:1em;line-height:1.75;margin-bottom:24px;}
+.video-points{list-style:none;}
+.video-points li{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.85);font-size:.93em;margin-bottom:12px;}
+.video-points li::before{content:'→';color:#e8a020;font-weight:700;flex-shrink:0;}
+.video-embed{border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);aspect-ratio:16/9;}
+.video-embed iframe{width:100%;height:100%;border:none;}
+.avant-apres{padding:100px 5%;background:var(--white);}
+.slider-container{max-width:900px;margin:0 auto;}
+.slider-wrap{position:relative;width:100%;height:480px;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.2);cursor:ew-resize;user-select:none;-webkit-user-select:none;}
+.img-base{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;}
+.img-after-wrap{position:absolute;top:0;left:0;width:50%;height:100%;overflow:hidden;z-index:2;}
+.img-after-wrap img{position:absolute;top:0;left:0;height:100%;width:900px;max-width:none;object-fit:cover;object-position:left center;pointer-events:none;}
+.slider-divider{position:absolute;top:0;left:50%;transform:translateX(-50%);width:3px;height:100%;background:rgba(255,255,255,.9);z-index:10;pointer-events:none;}
+.slider-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;background:#fff;border-radius:50%;box-shadow:0 4px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;z-index:11;pointer-events:none;}
+.slider-btn svg{width:22px;fill:#1a3c5e;}
+.badge-avant{position:absolute;top:18px;left:18px;background:rgba(192,57,43,.9);color:#fff;font-weight:700;font-size:.76em;padding:6px 16px;border-radius:50px;letter-spacing:1.5px;text-transform:uppercase;z-index:20;pointer-events:none;}
+.badge-apres{position:absolute;top:18px;right:18px;background:rgba(39,174,96,.9);color:#fff;font-weight:700;font-size:.76em;padding:6px 16px;border-radius:50px;letter-spacing:1.5px;text-transform:uppercase;z-index:20;pointer-events:none;}
+.slider-hint{text-align:center;margin-top:18px;font-size:.86em;color:#999;display:flex;align-items:center;justify-content:center;gap:8px;}
+.temoignages{padding:100px 5%;background:#f8f5f0;}
+.temos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto;}
+.temo-card{background:var(--white);border-radius:18px;padding:30px;box-shadow:0 4px 20px rgba(0,0,0,.06);}
+.temo-stars{color:#FFD700;font-size:.95em;margin-bottom:14px;}
+.temo-text{font-size:.9em;color:#555;line-height:1.7;font-style:italic;margin-bottom:18px;}
+.temo-author{display:flex;align-items:center;gap:12px;}
+.temo-avatar{width:44px;height:44px;border-radius:50%;background:#e8a020;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1em;flex-shrink:0;}
+.temo-name{font-weight:600;font-size:.88em;color:#1a3c5e;}
+.temo-city{font-size:.78em;color:#999;}
+.note-section{padding:80px 5%;background:#1a3c5e;text-align:center;}
+.note-inner{position:relative;z-index:1;}
+.stars-row{display:flex;justify-content:center;gap:8px;margin-bottom:16px;}
+.stars-row span{font-size:2.6em;color:#FFD700;filter:drop-shadow(0 2px 8px rgba(255,215,0,.4));}
+.note-score{font-family:'Merriweather',serif;font-size:3.6em;font-weight:900;color:#fff;line-height:1;}
+.note-score small{font-size:.45em;color:rgba(255,255,255,.5);font-family:'Open Sans',sans-serif;font-weight:400;}
+.note-label{margin-top:10px;color:rgba(255,255,255,.55);font-size:.9em;}
+.contact{padding:100px 5%;background:#f8f5f0;}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-info .title-line{margin-left:0;}
+.info-list{display:flex;flex-direction:column;gap:20px;}
+.info-item{display:flex;align-items:flex-start;gap:16px;}
+.info-icon{width:46px;height:46px;background:#e8a020;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2em;flex-shrink:0;color:#fff;}
+.info-item strong{display:block;font-weight:600;color:#1a3c5e;font-size:.92em;margin-bottom:3px;}
+.info-item span{font-size:.87em;color:#888;}
+.contact-form{background:var(--white);border-radius:22px;padding:44px 40px;box-shadow:0 8px 40px rgba(0,0,0,.08);}
+.contact-form h3{font-family:'Merriweather',serif;font-size:1.5em;font-weight:700;color:#1a3c5e;margin-bottom:26px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:.78em;font-weight:600;color:#1a3c5e;letter-spacing:.5px;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:.94em;font-family:'Open Sans',sans-serif;color:#1a3c5e;background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#e8a020;box-shadow:0 0 0 3px #e8a02020;}
+.form-group textarea{height:80px;resize:vertical;margin-bottom:14px;}
+.btn-submit{width:100%;background:#e8a020;color:#fff;border:none;padding:15px;border-radius:10px;font-size:1em;font-weight:700;font-family:'Open Sans',sans-serif;cursor:pointer;transition:all .25s;letter-spacing:.5px;}
+.btn-submit:hover{opacity:.9;transform:translateY(-1px);}
+footer{background:#0f2336;padding:40px 5%;}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-family:'Merriweather',serif;font-size:1.2em;font-weight:900;color:#fff;}
+.footer-logo span{color:#e8a020;}
+.footer-info{display:flex;gap:28px;align-items:center;flex-wrap:wrap;}
+.footer-info a{color:#e8a020;text-decoration:none;font-weight:600;font-size:.9em;}
+.footer-info span{color:#3a4e5a;font-size:.86em;}
+.footer-copy{color:#3a4e5a;font-size:.8em;margin-top:22px;text-align:center;}
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  .about-inner,.video-inner,.contact-inner{grid-template-columns:1fr;gap:40px;}
+  .slider-wrap{height:260px;}
+  .img-after-wrap img{width:100vw;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-inner{flex-direction:column;text-align:center;}
+  .contact-info .title-line{margin-left:auto;}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-logo">T.H toiture<span>.</span></div>
+  <div class="nav-right">
+    <a href="tel:06 50 58 53 99" class="nav-tel"><div class="icon">📞</div><span class="phone-text">06 50 58 53 99</span></a>
+    <a href="#contact" class="nav-cta">Devis gratuit</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><img src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="toiture"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Artisan certifié RGE · 59400 Cambrai</div>
+    <h1>Votre toiture<br>entre <em>de bonnes mains</em></h1>
+    <p class="hero-sub">Couverture, zinguerie, isolation, démossage — des interventions soignées, un devis gratuit sous 24h, avec la garantie d'un artisan local de confiance.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><span>Devis gratuit</span> →</a>
+      <a href="tel:06 50 58 53 99" class="btn-ghost"><div class="play">📞</div>Nous appeler</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">15<span>+</span></span><span class="label">Ans d'expérience</span></div>
+      <div class="stat"><span class="num">500<span>+</span></span><span class="label">Chantiers réalisés</span></div>
+      <div class="stat"><span class="num">4.9<span>/5</span></span><span class="label">Note Google</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item">✅ Devis gratuit 24h</div>
+  <div class="trust-item">🛡️ Garantie décennale</div>
+  <div class="trust-item">🏆 Artisan qualifié RGE</div>
+  <div class="trust-item">⭐ 4.9/5 sur Google</div>
+</div>
+
+<section class="about fade-in">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <img src="https://images.pexels.com/photos/7988079/pexels-photo-7988079.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Artisan couvreur T.H toiture">
+      <div class="about-badge-float"><div class="big">15+</div><div class="small">Ans d'expérience</div></div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">À propos</span>
+      <h2>T.H toiture,<br>votre expert toiture</h2>
+      <p>Basés à 59400 Cambrai, nous intervenons sur tous types de toitures avec rigueur et professionnalisme.</p>
+      <p>Chaque intervention est réalisée dans le respect des normes, avec des matériaux certifiés et une garantie décennale.</p>
+      <div class="about-features">
+        <div class="feat-item">Devis gratuit et détaillé</div>
+        <div class="feat-item">Matériaux certifiés</div>
+        <div class="feat-item">Équipe qualifiée</div>
+        <div class="feat-item">Garantie décennale</div>
+        <div class="feat-item">Intervention rapide</div>
+        <div class="feat-item">Tarifs transparents</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="section-title fade-in">
+    <span class="section-tag">Nos expertises</span>
+    <h2>Toutes vos prestations<br>toiture en un seul endroit</h2>
+    <div class="title-line"></div>
+    <p>Interventions rapides, matériaux de qualité, résultats durables.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in"><div class="s-icon">🏠</div><h3>Couverture</h3><p>Pose et rénovation complète de toiture, tous types de tuiles et ardoises.</p></div>
+    <div class="service-card fade-in"><div class="s-icon">🔧</div><h3>Zinguerie</h3><p>Installation et remplacement de gouttières, chêneaux et évacuations.</p></div>
+    <div class="service-card fade-in"><div class="s-icon">🌡️</div><h3>Isolation</h3><p>Isolation des combles et de la toiture pour économies d'énergie garanties.</p></div>
+    <div class="service-card fade-in"><div class="s-icon">💧</div><h3>Démossage</h3><p>Nettoyage haute pression, traitement anti-mousse et application hydrofuge.</p></div>
+    <div class="service-card fade-in"><div class="s-icon">🔨</div><h3>Rénovation</h3><p>Remise en état complète de toitures anciennes ou endommagées.</p></div>
+  </div>
+</section>
+
+<section class="video-section">
+  <div class="video-inner">
+    <div class="video-text fade-in">
+      <span class="section-tag">Nos interventions</span>
+      <h2>Voyez notre<br>savoir-faire en action</h2>
+      <p>Chaque chantier est réalisé avec soin. Découvrez comment nous travaillons pour garantir des toitures durables.</p>
+      <ul class="video-points">
+        <li>Diagnostic complet avant intervention</li>
+        <li>Matériaux sélectionnés et certifiés</li>
+        <li>Nettoyage complet du chantier</li>
+        <li>Contrôle qualité final</li>
+      </ul>
+    </div>
+    <div class="video-embed fade-in">
+      <iframe src="https://www.youtube.com/embed/zJkCFKRBPlI?rel=0&modestbranding=1" title="Intervention toiture" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="avant-apres">
+  <div class="section-title fade-in">
+    <span class="section-tag">Nos réalisations</span>
+    <h2>Avant / Après —<br>Le résultat parle de lui-même</h2>
+    <div class="title-line"></div>
+  </div>
+  <div class="slider-container fade-in">
+    <div class="slider-wrap" id="slider">
+      <img class="img-base" src="https://images.pexels.com/photos/3621348/pexels-photo-3621348.jpeg?auto=compress&cs=tinysrgb&w=900&h=480&fit=crop" alt="Après rénovation">
+      <div class="img-after-wrap" id="imgAfterWrap">
+        <img src="https://images.pexels.com/photos/16208002/pexels-photo-16208002.jpeg?auto=compress&cs=tinysrgb&w=900&h=480&fit=crop" alt="Avant" id="imgAfterImg">
+      </div>
+      <span class="badge-avant">AVANT</span>
+      <span class="badge-apres">APRÈS</span>
+      <div class="slider-divider" id="sliderDivider">
+        <div class="slider-btn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5l-7 7 7 7M16 5l7 7-7 7" stroke="#1a3c5e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <p class="slider-hint">← Faites glisser le curseur pour voir la transformation →</p>
+  </div>
+</section>
+
+<section class="temoignages">
+  <div class="section-title fade-in">
+    <span class="section-tag">Avis clients</span>
+    <h2>Ils nous font confiance</h2>
+    <div class="title-line"></div>
+  </div>
+  <div class="temos-grid">
+    <div class="temo-card fade-in">
+      <div class="temo-stars">★★★★★</div>
+      <p class="temo-text">Travail impeccable, équipe sérieuse et ponctuelle. Notre toiture est comme neuve !</p>
+      <div class="temo-author"><div class="temo-avatar">ML</div><div><div class="temo-name">Marie L.</div><div class="temo-city">59400 Cambrai</div></div></div>
+    </div>
+    <div class="temo-card fade-in">
+      <div class="temo-stars">★★★★★</div>
+      <p class="temo-text">Devis rapide, prix honnête et résultat parfait. Démossage + traitement hydrofuge, on est ravis !</p>
+      <div class="temo-author"><div class="temo-avatar">PD</div><div><div class="temo-name">Pierre D.</div><div class="temo-city">59400 Cambrai</div></div></div>
+    </div>
+    <div class="temo-card fade-in">
+      <div class="temo-stars">★★★★★</div>
+      <p class="temo-text">Très professionnel du début à la fin. La toiture a été entièrement refaite dans les délais promis. Merci !</p>
+      <div class="temo-author"><div class="temo-avatar">SM</div><div><div class="temo-name">Sophie M.</div><div class="temo-city">59400 Cambrai</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="note-section">
+  <div class="note-inner fade-in">
+    <span class="section-tag">Avis Google vérifiés</span>
+    <div class="stars-row"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <div class="note-score">4.9<small> / 5</small></div>
+    <div class="note-label">Avis Google Vérifiés</div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-title" style="text-align:left;margin-bottom:32px;">
+        <span class="section-tag">Contactez-nous</span>
+        <h2 style="font-family:'Merriweather',serif;font-size:clamp(1.8em,3vw,2.6em);font-weight:900;color:#1a3c5e;line-height:1.2;margin-bottom:16px;">Demandez votre<br>devis gratuit</h2>
+        <div class="title-line" style="margin-left:0;"></div>
+        <p style="margin-top:14px;font-size:1em;color:#888;line-height:1.7;">Réponse garantie sous 24h.<br>Intervention sur 59400 Cambrai et environs.</p>
+      </div>
+      <div class="info-list">
+        <div class="info-item"><div class="info-icon">📞</div><div><strong>Téléphone</strong><span>06 50 58 53 99</span></div></div>
+        <div class="info-item"><div class="info-icon">📍</div><div><strong>Zone d'intervention</strong><span>59400 Cambrai et agglomération</span></div></div>
+        <div class="info-item"><div class="info-icon">⏱️</div><div><strong>Délai de réponse</strong><span>Devis sous 24h — Urgences traitées rapidement</span></div></div>
+        <div class="info-item"><div class="info-icon">🏆</div><div><strong>Certifications</strong><span>Artisan qualifié RGE · Garantie décennale</span></div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Votre projet en quelques mots</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Nom</label><input type="text" placeholder="Jean Dupont"></div>
+        <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="06 00 00 00 00"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px"><label>Email</label><input type="email" placeholder="votre@email.fr"></div>
+      <div class="form-group" style="margin-bottom:14px"><label>Type de prestation</label>
+        <select><option value="">Sélectionnez une prestation</option><option>Couverture</option><option>Zinguerie</option><option>Isolation</option><option>Démossage</option><option>Rénovation</option><option>Autre</option></select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Décrivez votre projet..."></textarea></div>
+      <button class="btn-submit">Envoyer ma demande →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">T.H toiture<span>.</span></div>
+    <div class="footer-info">
+      <span>Devis gratuit 24h</span><span>|</span>
+      <span>Zone <strong style="color:#7a90a0">59400 Cambrai</strong></span><span>|</span>
+      <a href="tel:06 50 58 53 99">06 50 58 53 99</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 T.H toiture — Tous droits réservés · Couvreur 59400 Cambrai</div>
+</footer>
+
+<script>
+var nav=document.getElementById('nav');
+window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40);});
+(function(){
+  var slider=document.getElementById('slider');
+  var afterWrap=document.getElementById('imgAfterWrap');
+  var divider=document.getElementById('sliderDivider');
+  var afterImg=document.getElementById('imgAfterImg');
+  var dragging=false;
+  function syncW(){afterImg.style.width=slider.offsetWidth+'px';}
+  syncW();window.addEventListener('resize',syncW);
+  function setPos(cx){var r=slider.getBoundingClientRect();var x=Math.max(0,Math.min(cx-r.left,r.width));var p=(x/r.width)*100;afterWrap.style.width=p+'%';divider.style.left=p+'%';}
+  slider.addEventListener('mousedown',function(e){dragging=true;setPos(e.clientX);e.preventDefault();});
+  document.addEventListener('mousemove',function(e){if(dragging)setPos(e.clientX);});
+  document.addEventListener('mouseup',function(){dragging=false;});
+  slider.addEventListener('touchstart',function(e){dragging=true;setPos(e.touches[0].clientX);e.preventDefault();},{passive:false});
+  document.addEventListener('touchmove',function(e){if(dragging)setPos(e.touches[0].clientX);},{passive:true});
+  document.addEventListener('touchend',function(){dragging=false;});
+  setTimeout(function(){setPos(slider.getBoundingClientRect().left+slider.offsetWidth*.5);},100);
+})();
+(function(){
+  var items=document.querySelectorAll('.fade-in');
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.1});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
